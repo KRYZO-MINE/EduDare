@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO ============ -->
+  <title>Verify Before You Count — How EduDare Confirms Every Task | EduDare</title>
+  <meta name="description" content="The rule the EduDare browser productivity extension is built around: a task is never reported as successful until the page itself confirms it. How verification, duplicate detection and failures are handled in the task queue." />
+  <meta name="keywords" content="EduDare verification, browser automation verification, task confirmed before counted, duplicate detection automation, task queue reliability, chrome extension automation, browser workflow automation, tally productivity tools, EduDare extension, browser automation India, Delhi NCR" />
+  <meta name="author" content="EduDare" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="canonical" href="https://edudare.kryzo.space/blog-verify-before-counting.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="EduDare" />
+  <meta property="og:title" content="Verify before you count: how EduDare confirms every task" />
+  <meta property="og:description" content="A task is not a task until the page agrees. How the EduDare extension waits for confirmation, handles duplicates and logs failures instead of guessing." />
+  <meta property="og:url" content="https://edudare.kryzo.space/blog-verify-before-counting.html" />
+  <meta property="og:image" content="https://edudare.kryzo.space/assets/og-image.jpg" />
+  <meta property="og:image:alt" content="EduDare verification flow diagram" />
+  <meta property="article:published_time" content="2026-12-21" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Verify before you count: how EduDare confirms every task" />
+  <meta name="twitter:description" content="Why the EduDare extension only counts a task after the page confirms it, and how duplicates and failures are handled." />
+  <meta name="twitter:image" content="https://edudare.kryzo.space/assets/og-image.jpg" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="assets/blog.css" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://edudare.kryzo.space/blog-verify-before-counting.html#post",
+        "headline": "Verify before you count: how EduDare confirms every task",
+        "description": "The rule the EduDare extension is built around: a task is never reported as successful until the page itself confirms it. How verification, duplicate detection and failures are handled.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "inLanguage": "en-IN",
+        "author": { "@type": "Organization", "name": "EduDare", "url": "https://edudare.kryzo.space/" },
+        "publisher": { "@type": "Organization", "name": "EduDare", "url": "https://edudare.kryzo.space/", "logo": { "@type": "ImageObject", "url": "https://edudare.kryzo.space/assets/og-logo.png" } },
+        "mainEntityOfPage": "https://edudare.kryzo.space/blog-verify-before-counting.html",
+        "image": "https://edudare.kryzo.space/assets/og-image.jpg",
+        "keywords": "EduDare verification, task queue, duplicate detection, browser automation, reliability"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edudare.kryzo.space/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://edudare.kryzo.space/blog.html" },
+          { "@type": "ListItem", "position": 3, "name": "Verify before you count", "item": "https://edudare.kryzo.space/blog-verify-before-counting.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" width="34" height="34" loading="lazy" alt="EduDare logo" />
+        <span>EduDare</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#product">Product</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+        <a class="active" href="blog.html">Blog</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="index.html#contact">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ================= ARTICLE ================= -->
+  <article class="wrap article">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Verify before you count</p>
+
+    <header class="article-head">
+      <span class="pill"><span class="dot"></span> How it works</span>
+      <h1>Verify before you count: how EduDare confirms every task</h1>
+      <p class="standfirst">
+        An automation that fires a click and then assumes it worked is not an automation — it is a
+        guess that happens to run on a timer. EduDare is built on the opposite rule: nothing is
+        counted until the page itself says it happened.
+      </p>
+      <div class="post-meta" style="margin-bottom:4px">
+        <span class="tag">How it works</span>
+        <time datetime="2026-12-21">21 December 2026</time>
+        <span>&middot; 5 min read</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <h2>The one rule</h2>
+      <p>
+        When you automate something that runs a thousand times, the failure mode you have to design
+        around is not &ldquo;the click missed&rdquo; — it is <em>&ldquo;the click missed and nobody
+        noticed&rdquo;</em>. A dashboard that counts attempts is worse than no dashboard at all,
+        because it tells you a comfortable lie at exactly the moment you need the truth.
+      </p>
+      <p>
+        So the extension treats a task as <strong>three steps, not one</strong>: fill the input,
+        submit it, and then <strong>wait for the page to confirm</strong> that the submission was
+        accepted. Only after that confirmation arrives does the counter move.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 210" role="img" aria-label="Flow diagram: fill, submit, wait for confirmation, then count — otherwise log and skip">
+          <rect width="760" height="210" fill="#0d0d0f"></rect>
+          <text x="30" y="34" fill="#9d9da8" font-size="12" font-family="system-ui, sans-serif" letter-spacing="1.8">ONE TASK, THREE STEPS AND A GATE</text>
+
+          <rect x="30" y="70" width="150" height="60" rx="14" fill="#17171b" stroke="#2a2a2f"></rect>
+          <text x="52" y="106" fill="#d5d5dd" font-size="13" font-family="system-ui, sans-serif">1 &nbsp;Fill the field</text>
+
+          <path d="M186 100 h34" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M214 94 l8 6 l-8 6" fill="none" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+
+          <rect x="228" y="70" width="150" height="60" rx="14" fill="#17171b" stroke="#2a2a2f"></rect>
+          <text x="250" y="106" fill="#d5d5dd" font-size="13" font-family="system-ui, sans-serif">2 &nbsp;Submit</text>
+
+          <path d="M384 100 h34" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M412 94 l8 6 l-8 6" fill="none" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+
+          <rect x="426" y="66" width="150" height="68" rx="14" fill="#17171b" stroke="#ff1717" stroke-width="1.6"></rect>
+          <text x="448" y="96" fill="#ffffff" font-size="13" font-family="system-ui, sans-serif" font-weight="700">3 &nbsp;Wait for</text>
+          <text x="448" y="115" fill="#ffffff" font-size="13" font-family="system-ui, sans-serif" font-weight="700">confirmation</text>
+
+          <path d="M582 90 h40" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M616 84 l8 6 l-8 6" fill="none" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
+          <rect x="628" y="62" width="102" height="52" rx="13" fill="#17251a" stroke="#3fa35a"></rect>
+          <text x="646" y="86" fill="#d5d5dd" font-size="12" font-family="system-ui, sans-serif">Confirmed</text>
+          <text x="646" y="103" fill="#9d9da8" font-size="11.5" font-family="system-ui, sans-serif">+1 counted</text>
+
+          <path d="M501 134 v28" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M495 156 l6 8 l6 -8" fill="none" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+          <rect x="380" y="164" width="242" height="36" rx="11" fill="#1f1416" stroke="#5a2a2a"></rect>
+          <text x="398" y="187" fill="#d5d5dd" font-size="12" font-family="system-ui, sans-serif">No confirmation &rarr; logged and skipped</text>
+        </svg>
+        <figcaption>The counter sits behind the confirmation gate, not in front of it.</figcaption>
+      </figure>
+
+      <h2>What &ldquo;confirmed&rdquo; means in practice</h2>
+      <p>
+        Confirmation is not a fixed sleep. A fixed sleep is exactly the assumption that breaks: wait
+        two seconds and the page might have answered in one, or still be thinking at five. Instead the
+        extension watches the page after submitting and reads the outcome it actually gets back.
+      </p>
+      <ul>
+        <li><strong>Accepted:</strong> the submission appears in the page's own list of entries, so the task is counted as completed.</li>
+        <li><strong>Rejected or errored:</strong> the page reports a problem, so nothing is counted and the entry is logged as a failure.</li>
+        <li><strong>Duplicate:</strong> the same content is already present, so it is skipped rather than repeated.</li>
+      </ul>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 200" role="img" aria-label="Three outcomes table: accepted counts, rejected logs, duplicate skips">
+          <rect width="760" height="200" fill="#0d0d0f"></rect>
+          <text x="30" y="34" fill="#9d9da8" font-size="12" font-family="system-ui, sans-serif" letter-spacing="1.8">THREE OUTCOMES, THREE DIFFERENT ENDINGS</text>
+
+          <rect x="30" y="54" width="700" height="40" rx="11" fill="#17251a" stroke="#3fa35a"></rect>
+          <circle cx="58" cy="74" r="9" fill="none" stroke="#3fa35a" stroke-width="2.4"></circle>
+          <path d="M53 74 l4 4 l7 -8" fill="none" stroke="#3fa35a" stroke-width="2.4" stroke-linecap="round"></path>
+          <text x="82" y="79" fill="#e7e7ee" font-size="13" font-family="system-ui, sans-serif">Accepted — page shows the entry</text>
+          <text x="628" y="79" fill="#3fa35a" font-size="13" font-family="system-ui, sans-serif" font-weight="700">counted</text>
+
+          <rect x="30" y="102" width="700" height="40" rx="11" fill="#1f1416" stroke="#5a2a2a"></rect>
+          <circle cx="58" cy="122" r="9" fill="none" stroke="#a35a5a" stroke-width="2.4"></circle>
+          <path d="M54 118 l8 8 M62 118 l-8 8" fill="none" stroke="#a35a5a" stroke-width="2.4" stroke-linecap="round"></path>
+          <text x="82" y="127" fill="#e7e7ee" font-size="13" font-family="system-ui, sans-serif">Error or rejected — page reported a problem</text>
+          <text x="618" y="127" fill="#a35a5a" font-size="13" font-family="system-ui, sans-serif" font-weight="700">logged, skipped</text>
+
+          <rect x="30" y="150" width="700" height="40" rx="11" fill="#17171b" stroke="#2a2a2f"></rect>
+          <circle cx="58" cy="170" r="9" fill="none" stroke="#6b6b76" stroke-width="2.4"></circle>
+          <path d="M54 170 h8" fill="none" stroke="#6b6b76" stroke-width="2.4" stroke-linecap="round"></path>
+          <text x="82" y="175" fill="#e7e7ee" font-size="13" font-family="system-ui, sans-serif">Duplicate — the same entry already exists</text>
+          <text x="626" y="175" fill="#9d9da8" font-size="13" font-family="system-ui, sans-serif" font-weight="700">skipped</text>
+        </svg>
+        <figcaption>Only the green row moves the completed counter.</figcaption>
+      </figure>
+
+      <h2>Duplicate detection is part of verification</h2>
+      <p>
+        Duplicates are a quiet way to look productive while producing nothing. Two lines in the queue
+        that read the same are collapsed before the run starts, and within a single pass through the
+        queue the extension does not repeat the same entry. If the page itself rejects something as a
+        duplicate, that is treated as a skip — not a success.
+      </p>
+
+      <div class="callout">
+        <strong>Failures stay visible.</strong> An entry that could not be confirmed is not silently
+        retried forever and it is not quietly added to the completed count. It lands in the failed
+        tally and stays there, so the numbers on the dashboard match what actually happened.
+      </div>
+
+      <h2>Why the counter can be trusted</h2>
+      <p>
+        Because every count is tied to a confirmation, the completed number means one specific thing:
+        <em>this many submissions were accepted by the page</em>. That is a much smaller claim than
+        &ldquo;this many things worked&rdquo;, but it is a claim that holds up when you check it by
+        hand — which is the only kind of claim worth putting on a dashboard.
+      </p>
+      <p>
+        The same honesty shows up in the points figure. Completed work is translated at a flat
+        0.5 points per verified task, clearly labelled as an estimate. The extension does not promise
+        points, ranks or outcomes; it reports the work it can prove it did.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 190" role="img" aria-label="Diagram of a task passing through the queue loop: pop, verify, count, rotate back to the start">
+          <rect width="760" height="190" fill="#0d0d0f"></rect>
+          <text x="30" y="34" fill="#9d9da8" font-size="12" font-family="system-ui, sans-serif" letter-spacing="1.8">THE LOOP NEVER SKIPS THE GATE</text>
+
+          <rect x="60" y="72" width="150" height="56" rx="13" fill="#17171b" stroke="#2a2a2f"></rect>
+          <text x="86" y="105" fill="#d5d5dd" font-size="13" font-family="system-ui, sans-serif">next queue entry</text>
+
+          <path d="M216 100 h60" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M268 93 l9 7 l-9 7" fill="none" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
+
+          <rect x="286" y="66" width="176" height="68" rx="13" fill="#17171b" stroke="#ff1717" stroke-width="1.6"></rect>
+          <text x="308" y="96" fill="#ffffff" font-size="13" font-family="system-ui, sans-serif" font-weight="700">fill, submit,</text>
+          <text x="308" y="115" fill="#ffffff" font-size="13" font-family="system-ui, sans-serif" font-weight="700">then verify</text>
+
+          <path d="M468 100 h60" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M520 93 l9 7 l-9 7" fill="none" stroke="#3a3a42" stroke-width="3" stroke-linecap="round"></path>
+
+          <rect x="538" y="72" width="164" height="56" rx="13" fill="#17171b" stroke="#2a2a2f"></rect>
+          <text x="562" y="105" fill="#d5d5dd" font-size="13" font-family="system-ui, sans-serif">update the dashboard</text>
+
+          <path d="M620 128 v22 H135 v-22" fill="none" stroke="#2a2a2f" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"></path>
+          <path d="M135 136 l-6 -8 l12 0 z" fill="#2a2a2f"></path>
+          <text x="300" y="170" fill="#6b6b76" font-size="12" font-family="system-ui, sans-serif">round and round until the target is reached</text>
+        </svg>
+        <figcaption>Every trip around the loop passes through the same verification step.</figcaption>
+      </figure>
+
+      <div class="post-cta">
+        <h2>See the verification in action</h2>
+        <p>Load the extension, put a few entries in the queue and run a small target. Watch the completed counter lag slightly behind each submission — that lag is the confirmation step doing its job.</p>
+        <a class="btn btn-primary" href="index.html#product">See the product</a>
+        <a class="btn btn-ghost" href="blog.html">All posts</a>
+      </div>
+
+      <nav class="post-nav">
+        <a href="blog-v2-3-1-eta-and-contact-dock.html">&larr; EduDare v2.3.1</a>
+        <a href="blog-task-queue-controls.html">How the queue works &rarr;</a>
+      </nav>
+
+    </div>
+  </article>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="30" height="30" loading="lazy" alt="EduDare logo" />
+          <span style="font-size:15px">EduDare</span>
+        </a>
+        <div class="foot-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#product">Product</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </div>
+
+      <!-- Social profiles (squircle icons adapted from Uiverse.io by Itskrish01) -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="squircleClip" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0.5 C 0,0 0,0 0.5,0 S 1,0 1,0.5 1,1 0.5,1 0,1 0,0.5"></path>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="social-dock">
+        <a class="s-github" href="https://github.com/KRYZO-MINE" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+          </svg>
+        </a>
+        <a class="s-linkedin" href="https://www.linkedin.com/in/sahil-jangra-8902783b1/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+          </svg>
+        </a>
+        <a class="s-site" href="https://www.kryzo.space/" target="_blank" rel="noopener noreferrer" title="kryzo.space" aria-label="Website">
+          <img src="https://www.kryzo.space/favicon-48.png" width="30" height="30" loading="lazy" alt="kryzo.space" />
+        </a>
+        <a class="s-discord" href="https://discord.com/users/1333159208178155544" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0189 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1568 2.4189Z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <p class="foot-disclaimer">
+        &copy; <span id="yr">2026</span> EduDare. Browser automation and productivity software for the Tally
+        ecosystem. Prices shown are initial proposed prices and may be updated. EduDare does not guarantee points,
+        leaderboard positions or any specific outcome. EduDare is an independent software brand. Tally and TallyPrime
+        are trademarks of their respective owners. Chrome is a trademark of Google LLC.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    /* ---------- inspect / view-source deterrents ---------- */
+    // Best effort only: this stops casual shortcuts, not a determined user.
+    (function () {
+      const DEVTOOLS_KEYS = ["I", "J", "C", "K"];
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const isDevTools = e.keyCode === 123 ||
+          (e.ctrlKey && e.shiftKey && DEVTOOLS_KEYS.indexOf(key) !== -1) ||
+          (e.metaKey && e.altKey && DEVTOOLS_KEYS.indexOf(key) !== -1);
+        const isViewSource = (e.ctrlKey || e.metaKey) && !e.shiftKey && key === "U";
+        if (isDevTools || isViewSource) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); return false; }, true);
+    })();
+  </script>
+</body>
+</html>
