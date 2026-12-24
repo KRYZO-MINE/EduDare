@@ -51,10 +51,12 @@
         "@type": "ItemList",
         "name": "EduDare blog posts",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://edudare.kryzo.space/blog/blog-v2-3-1-eta-and-contact-dock.html", "name": "EduDare v2.3.1: live ETA timer, contact dock and a cleaner popup" },
-          { "@type": "ListItem", "position": 2, "url": "https://edudare.kryzo.space/blog/blog-verify-before-counting.html", "name": "Verify before you count: how EduDare confirms every task" },
-          { "@type": "ListItem", "position": 3, "url": "https://edudare.kryzo.space/blog/blog-task-queue-controls.html", "name": "How the EduDare task queue works: queue, delay, target and run controls" },
-          { "@type": "ListItem", "position": 4, "url": "https://edudare.kryzo.space/blog/blog-why-edudare.html", "name": "Why EduDare exists: the repetitive browser problem" }
+          { "@type": "ListItem", "position": 1, "url": "https://edudare.kryzo.space/blog/blog-state-that-survives.html", "name": "Nothing is lost: how EduDare remembers your queue and progress" },
+          { "@type": "ListItem", "position": 2, "url": "https://edudare.kryzo.space/blog/blog-edutrack-only-boundaries.html", "name": "EduTrack only: the built-in boundaries of the EduDare extension" },
+          { "@type": "ListItem", "position": 3, "url": "https://edudare.kryzo.space/blog/blog-v2-3-1-eta-and-contact-dock.html", "name": "EduDare v2.3.1: live ETA timer, contact dock and a cleaner popup" },
+          { "@type": "ListItem", "position": 4, "url": "https://edudare.kryzo.space/blog/blog-verify-before-counting.html", "name": "Verify before you count: how EduDare confirms every task" },
+          { "@type": "ListItem", "position": 5, "url": "https://edudare.kryzo.space/blog/blog-task-queue-controls.html", "name": "How the EduDare task queue works: queue, delay, target and run controls" },
+          { "@type": "ListItem", "position": 6, "url": "https://edudare.kryzo.space/blog/blog-why-edudare.html", "name": "Why EduDare exists: the repetitive browser problem" }
         ]
       },
       {
@@ -102,6 +104,69 @@
 
   <!-- ================= POST LIST ================= -->
   <main class="wrap posts">
+
+    <article class="post-card">
+      <a class="post-thumb" href="blog/blog-state-that-survives.html" aria-label="Read: Nothing is lost — how EduDare remembers your queue and progress">
+        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of saved progress surviving a popup close, a refresh and a restart">
+          <rect width="400" height="170" fill="#0d0d0f"></rect>
+          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">SAVED STATE</text>
+          <rect x="22" y="46" width="150" height="100" rx="12" fill="#17171b" stroke="#ff1717" stroke-width="1.5"></rect>
+          <text x="42" y="78" fill="#ffffff" font-size="14" font-family="system-ui, sans-serif" font-weight="700">412/1000</text>
+          <text x="42" y="98" fill="#9d9da8" font-size="10.5" font-family="system-ui, sans-serif">completed</text>
+          <rect x="42" y="112" width="110" height="8" rx="4" fill="#242429"></rect>
+          <rect x="42" y="112" width="46" height="8" rx="4" fill="#ff1717"></rect>
+          <text x="196" y="70" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">popup closed</text>
+          <text x="196" y="92" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">page refreshed</text>
+          <text x="196" y="114" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">browser restarted</text>
+          <text x="196" y="136" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">run resumed</text>
+        </svg>
+      </a>
+      <div class="post-inner">
+        <div class="post-meta">
+          <span class="tag">Reliability</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span>&middot; 5 min read</span>
+        </div>
+        <h2><a href="blog/blog-state-that-survives.html">Nothing is lost: how EduDare remembers your queue and progress</a></h2>
+        <p>
+          Close the popup, refresh the page, restart the worker or reboot the browser — the queue,
+          delay, target and progress all survive, because none of them live in the popup. Here is what
+          is kept, what is not, and why an interrupted run resumes instead of restarting.
+        </p>
+        <a class="read-more" href="blog/blog-state-that-survives.html">Read the post &rarr;</a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <a class="post-thumb" href="blog/blog-edutrack-only-boundaries.html" aria-label="Read: EduTrack only — the built-in boundaries of the EduDare extension">
+        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a permission boundary: one allowed site and other tabs left alone">
+          <rect width="400" height="170" fill="#0d0d0f"></rect>
+          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">SCOPE</text>
+          <rect x="22" y="46" width="180" height="100" rx="12" fill="#17251a" stroke="#3fa35a" stroke-width="1.5"></rect>
+          <text x="40" y="74" fill="#3fa35a" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.2">ALLOWED</text>
+          <text x="40" y="100" fill="#d5d5dd" font-size="12.5" font-family="system-ui, sans-serif">one site only</text>
+          <text x="40" y="122" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">one tab you start</text>
+          <rect x="226" y="46" width="152" height="100" rx="12" fill="#17171b" stroke="#2a2a2f" stroke-dasharray="6 5"></rect>
+          <text x="244" y="74" fill="#6b6b76" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.2">LEFT ALONE</text>
+          <text x="244" y="100" fill="#9d9da8" font-size="12.5" font-family="system-ui, sans-serif">every other tab</text>
+          <text x="244" y="122" fill="#6b6b76" font-size="11" font-family="system-ui, sans-serif">and website</text>
+        </svg>
+      </a>
+      <div class="post-inner">
+        <div class="post-meta">
+          <span class="tag">Safety</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span>&middot; 5 min read</span>
+        </div>
+        <h2><a href="blog/blog-edutrack-only-boundaries.html">EduTrack only: the built-in boundaries of the EduDare extension</a></h2>
+        <p>
+          EduDare is permitted on one site, runs in the single tab where you pressed Start, uses your
+          own session, and leaves every other tab untouched. Here is exactly where the boundary sits —
+          and why a small footprint is what makes the counts trustworthy.
+        </p>
+        <a class="read-more" href="blog/blog-edutrack-only-boundaries.html">Read the post &rarr;</a>
+      </div>
+    </article>
 
     <article class="post-card">
       <a class="post-thumb" href="blog/blog-v2-3-1-eta-and-contact-dock.html" aria-label="Read: EduDare v2.3.1 live ETA timer and contact dock">
