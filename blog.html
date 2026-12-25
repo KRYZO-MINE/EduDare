@@ -7,10 +7,10 @@
   <!-- ============ SEO ============ -->
   <title>EduDare Blog — Browser Automation, Task Queues &amp; Productivity Notes</title>
   <meta name="description" content="Notes from building the EduDare browser productivity extension for the Tally ecosystem — how the task queue works, why every task is verified before it is counted, how delays and run controls behave, and what changed in v2.3.1." />
-  <meta name="keywords" content="EduDare blog, browser automation blog, chrome extension automation, browser workflow automation, task queue automation, productivity dashboard, tally productivity tools, tally professionals, repetitive browser tasks, browser automation India, Delhi NCR, EduDare extension" />
+  
   <meta name="author" content="EduDare" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#15161c" />
+  <meta name="theme-color" content="#202328" />
   <link rel="canonical" href="https://edudare.kryzo.space/blog.html" />
 
   <!-- Open Graph -->
@@ -20,7 +20,7 @@
   <meta property="og:description" content="How the EduDare browser productivity extension works: task queues, verification, run controls and the v2.3.1 live ETA timer." />
   <meta property="og:url" content="https://edudare.kryzo.space/blog.html" />
   <meta property="og:image" content="https://edudare.kryzo.space/assets/og-image.jpg" />
-  <meta property="og:image:alt" content="EduDare blog — browser automation and productivity notes" />
+  <meta property="og:image:alt" content="EduDare browser automation for EduTrack" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,7 +28,8 @@
   <meta name="twitter:description" content="Task queues, verification, run controls and the v2.3.1 live ETA timer — notes from the EduDare build." />
   <meta name="twitter:image" content="https://edudare.kryzo.space/assets/og-image.jpg" />
 
-  <!-- Icons -->
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
@@ -69,358 +70,138 @@
     ]
   }
   </script>
+  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/depth.css" />
+  <script src="assets/motion.js" defer></script>
 </head>
-<body>
-
-  <!-- ================= NAV ================= -->
-  <nav class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/logo.png" width="34" height="34" loading="lazy" alt="EduDare logo" />
-        <span>EduDare</span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html#about">About</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#product">Product</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="index.html#faq">FAQ</a>
-        <a class="active" href="blog.html">Blog</a>
-      </div>
-      <a class="btn btn-primary btn-sm" href="index.html#contact">Get Started</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ================= PAGE HEAD ================= -->
-  <header class="wrap page-head">
-    <span class="pill"><span class="dot"></span> Notes from the build</span>
-    <h1>Browser automation notes from the <span style="color:var(--red)">EduDare</span> build</h1>
-    <p>
-      Short, practical write-ups about the EduDare browser productivity extension for the Tally
-      ecosystem: how the task queue works, why a task is only counted after the page confirms it,
-      how delays and run controls behave, and what changed in the latest release.
-    </p>
-  </header>
-
-  <!-- ================= POST LIST ================= -->
-  <main class="wrap posts">
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-state-that-survives.html" aria-label="Read: Nothing is lost — how EduDare remembers your queue and progress">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of saved progress surviving a popup close, a refresh and a restart">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">SAVED STATE</text>
-          <rect x="22" y="46" width="150" height="100" rx="12" fill="#17171b" stroke="#ff1717" stroke-width="1.5"></rect>
-          <text x="42" y="78" fill="#ffffff" font-size="14" font-family="system-ui, sans-serif" font-weight="700">412/1000</text>
-          <text x="42" y="98" fill="#9d9da8" font-size="10.5" font-family="system-ui, sans-serif">completed</text>
-          <rect x="42" y="112" width="110" height="8" rx="4" fill="#242429"></rect>
-          <rect x="42" y="112" width="46" height="8" rx="4" fill="#ff1717"></rect>
-          <text x="196" y="70" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">popup closed</text>
-          <text x="196" y="92" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">page refreshed</text>
-          <text x="196" y="114" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">browser restarted</text>
-          <text x="196" y="136" fill="#3fa35a" font-size="11.5" font-family="system-ui, sans-serif">run resumed</text>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">Reliability</span>
-          <time datetime="2026-12-24">24 December 2026</time>
-          <span>&middot; 5 min read</span>
-        </div>
-        <h2><a href="blog/blog-state-that-survives.html">Nothing is lost: how EduDare remembers your queue and progress</a></h2>
-        <p>
-          Close the popup, refresh the page, restart the worker or reboot the browser — the queue,
-          delay, target and progress all survive, because none of them live in the popup. Here is what
-          is kept, what is not, and why an interrupted run resumes instead of restarting.
-        </p>
-        <a class="read-more" href="blog/blog-state-that-survives.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-edutrack-only-boundaries.html" aria-label="Read: EduTrack only — the built-in boundaries of the EduDare extension">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a permission boundary: one allowed site and other tabs left alone">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">SCOPE</text>
-          <rect x="22" y="46" width="180" height="100" rx="12" fill="#17251a" stroke="#3fa35a" stroke-width="1.5"></rect>
-          <text x="40" y="74" fill="#3fa35a" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.2">ALLOWED</text>
-          <text x="40" y="100" fill="#d5d5dd" font-size="12.5" font-family="system-ui, sans-serif">one site only</text>
-          <text x="40" y="122" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">one tab you start</text>
-          <rect x="226" y="46" width="152" height="100" rx="12" fill="#17171b" stroke="#2a2a2f" stroke-dasharray="6 5"></rect>
-          <text x="244" y="74" fill="#6b6b76" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.2">LEFT ALONE</text>
-          <text x="244" y="100" fill="#9d9da8" font-size="12.5" font-family="system-ui, sans-serif">every other tab</text>
-          <text x="244" y="122" fill="#6b6b76" font-size="11" font-family="system-ui, sans-serif">and website</text>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">Safety</span>
-          <time datetime="2026-12-23">23 December 2026</time>
-          <span>&middot; 5 min read</span>
-        </div>
-        <h2><a href="blog/blog-edutrack-only-boundaries.html">EduTrack only: the built-in boundaries of the EduDare extension</a></h2>
-        <p>
-          EduDare is permitted on one site, runs in the single tab where you pressed Start, uses your
-          own session, and leaves every other tab untouched. Here is exactly where the boundary sits —
-          and why a small footprint is what makes the counts trustworthy.
-        </p>
-        <a class="read-more" href="blog/blog-edutrack-only-boundaries.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-v2-3-1-eta-and-contact-dock.html" aria-label="Read: EduDare v2.3.1 live ETA timer and contact dock">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a speedometer and a progress bar">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">V2.3.1</text>
-          <path d="M70 118 a46 46 0 0 1 92 0" fill="none" stroke="#2a2a2f" stroke-width="10" stroke-linecap="round"></path>
-          <path d="M70 118 a46 46 0 0 1 62 -42" fill="none" stroke="#ff1717" stroke-width="10" stroke-linecap="round"></path>
-          <circle cx="116" cy="118" r="5" fill="#ffffff"></circle>
-          <line x1="116" y1="118" x2="146" y2="91" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></line>
-          <text x="196" y="86" fill="#ffffff" font-size="17" font-family="system-ui, sans-serif" font-weight="700">~34m left</text>
-          <text x="196" y="106" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">from live posting speed</text>
-          <rect x="22" y="138" width="356" height="8" rx="4" fill="#242429"></rect>
-          <rect x="22" y="138" width="196" height="8" rx="4" fill="#ff1717"></rect>
-          <g transform="translate(300,120)">
-            <rect x="0" y="0" width="26" height="26" rx="8" fill="#374151"></rect>
-            <rect x="32" y="0" width="26" height="26" rx="8" fill="#2563eb"></rect>
-            <rect x="64" y="0" width="26" height="26" rx="8" fill="#dc2626"></rect>
-          </g>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">Release</span>
-          <time datetime="2026-12-22">22 December 2026</time>
-          <span>&middot; 6 min read</span>
-        </div>
-        <h2><a href="blog/blog-v2-3-1-eta-and-contact-dock.html">EduDare v2.3.1: live ETA timer, contact dock and a cleaner popup</a></h2>
-        <p>
-          The newest release adds an estimated time-to-finish card that reads the live posting speed
-          and waits five seconds before it estimates anything — plus a contact dock that slides over
-          the stats panel instead of pushing the layout around.
-        </p>
-        <a class="read-more" href="blog/blog-v2-3-1-eta-and-contact-dock.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-verify-before-counting.html" aria-label="Read: Verify before you count">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a verification checklist">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">VERIFY</text>
-          <rect x="22" y="46" width="220" height="30" rx="9" fill="#17171b" stroke="#2a2a2f"></rect>
-          <circle cx="40" cy="61" r="8" fill="none" stroke="#ff1717" stroke-width="2"></circle>
-          <path d="M36 61 l3 3 l6 -7" fill="none" stroke="#ff1717" stroke-width="2" stroke-linecap="round"></path>
-          <text x="58" y="66" fill="#d5d5dd" font-size="12" font-family="system-ui, sans-serif">page confirmed &rarr; counted</text>
-          <rect x="22" y="84" width="220" height="30" rx="9" fill="#17171b" stroke="#2a2a2f"></rect>
-          <circle cx="40" cy="99" r="8" fill="none" stroke="#6b6b76" stroke-width="2"></circle>
-          <path d="M36 99 l8 0" fill="none" stroke="#6b6b76" stroke-width="2" stroke-linecap="round"></path>
-          <text x="58" y="104" fill="#9d9da8" font-size="12" font-family="system-ui, sans-serif">no confirmation &rarr; logged</text>
-          <rect x="22" y="122" width="220" height="30" rx="9" fill="#17171b" stroke="#2a2a2f"></rect>
-          <circle cx="40" cy="137" r="8" fill="none" stroke="#6b6b76" stroke-width="2"></circle>
-          <text x="58" y="142" fill="#9d9da8" font-size="12" font-family="system-ui, sans-serif">duplicate &rarr; skipped</text>
-          <text x="286" y="86" fill="#ffffff" font-size="26" font-family="system-ui, sans-serif" font-weight="700">+0.5</text>
-          <text x="286" y="106" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">per verified task</text>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">How it works</span>
-          <time datetime="2026-12-21">21 December 2026</time>
-          <span>&middot; 5 min read</span>
-        </div>
-        <h2><a href="blog/blog-verify-before-counting.html">Verify before you count: how EduDare confirms every task</a></h2>
-        <p>
-          The single rule the extension is built around is that a task is never reported as
-          successful until the page itself confirms it. Here is what that means in practice, and how
-          duplicates and failures are handled.
-        </p>
-        <a class="read-more" href="blog/blog-verify-before-counting.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-task-queue-controls.html" aria-label="Read: How the EduDare task queue works">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a task queue with run controls">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">QUEUE</text>
-          <rect x="22" y="46" width="196" height="22" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-          <rect x="22" y="74" width="196" height="22" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-          <rect x="22" y="102" width="196" height="22" rx="7" fill="#ff1717" opacity="0.85"></rect>
-          <rect x="22" y="130" width="196" height="22" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-          <circle cx="248" cy="70" r="20" fill="#17171b" stroke="#ff1717" stroke-width="2"></circle>
-          <path d="M243 61 l15 9 l-15 9 z" fill="#ff1717"></path>
-          <rect x="278" y="54" width="32" height="32" rx="10" fill="#17171b" stroke="#3a3a42"></rect>
-          <rect x="288" y="62" width="4" height="16" rx="2" fill="#9d9da8"></rect>
-          <rect x="296" y="62" width="4" height="16" rx="2" fill="#9d9da8"></rect>
-          <rect x="322" y="54" width="32" height="32" rx="10" fill="#17171b" stroke="#3a3a42"></rect>
-          <rect x="332" y="62" width="12" height="16" rx="3" fill="#9d9da8"></rect>
-          <text x="248" y="116" fill="#d5d5dd" font-size="11" font-family="system-ui, sans-serif">Start / Pause / Resume / Stop</text>
-          <rect x="248" y="128" width="120" height="24" rx="8" fill="#17171b" stroke="#2a2a2f"></rect>
-          <text x="259" y="144" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">target: 1000</text>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">Basics</span>
-          <time datetime="2026-12-20">20 December 2026</time>
-          <span>&middot; 6 min read</span>
-        </div>
-        <h2><a href="blog/blog-task-queue-controls.html">How the EduDare task queue works: queue, delay, target and run controls</a></h2>
-        <p>
-          The queue is the part of the extension people ask about most: where to put your entries,
-          what the delay does, why the target defaults to 1000, and how Start, Pause, Resume and Stop
-          actually interact with a run.
-        </p>
-        <a class="read-more" href="blog/blog-task-queue-controls.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-    <article class="post-card">
-      <a class="post-thumb" href="blog/blog-why-edudare.html" aria-label="Read: Why EduDare exists">
-        <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of repeated manual work replaced by an automated queue">
-          <rect width="400" height="170" fill="#0d0d0f"></rect>
-          <text x="22" y="30" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif" letter-spacing="1.6">MANUAL &rarr; AUTOMATED</text>
-          <g>
-            <rect x="22" y="50" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-            <rect x="56" y="50" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-            <rect x="90" y="50" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-            <rect x="22" y="84" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-            <rect x="56" y="84" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-            <rect x="90" y="84" width="26" height="26" rx="7" fill="#1c1c22" stroke="#2a2a2f"></rect>
-          </g>
-          <path d="M136 80 h44" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
-          <path d="M174 73 l9 7 l-9 7" fill="none" stroke="#ff1717" stroke-width="3" stroke-linecap="round"></path>
-          <rect x="204" y="52" width="174" height="58" rx="14" fill="#17171b" stroke="#ff1717" stroke-width="1.5"></rect>
-          <text x="220" y="78" fill="#ffffff" font-size="13" font-family="system-ui, sans-serif" font-weight="600">one queue, one run</text>
-          <text x="220" y="97" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">fills, posts, verifies, counts</text>
-          <text x="22" y="140" fill="#9d9da8" font-size="11" font-family="system-ui, sans-serif">the same few clicks, hundreds of times</text>
-        </svg>
-      </a>
-      <div class="post-inner">
-        <div class="post-meta">
-          <span class="tag">Origin</span>
-          <time datetime="2026-12-19">19 December 2026</time>
-          <span>&middot; 4 min read</span>
-        </div>
-        <h2><a href="blog/blog-why-edudare.html">Why EduDare exists: the repetitive browser problem</a></h2>
-        <p>
-          EduDare started as a fix for one boring, error-prone routine: the same handful of clicks
-          repeated hundreds of times a day. This is the problem the brand is built around, and the
-          scope it deliberately stays inside.
-        </p>
-        <a class="read-more" href="blog/blog-why-edudare.html">Read the post &rarr;</a>
-      </div>
-    </article>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer>
-    <div class="wrap">
-      <div class="foot-grid">
-        <a class="brand" href="index.html">
-          <img src="assets/logo.png" width="30" height="30" loading="lazy" alt="EduDare logo" />
-          <span style="font-size:15px">EduDare</span>
-        </a>
-        <div class="foot-links">
-          <a href="index.html#about">About</a>
-          <a href="index.html#services">Services</a>
+<body id="home" class="journal">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html#home" aria-label="EduDare home"><svg class="mark" aria-hidden="true" viewBox="0 0 36 31"><path fill="currentColor" d="M10 2h26l-4.5 7h-26zM6.8 12h20.4l-4.5 7H2.3zM4.5 22H31l-4.5 7H0z"/></svg>EduDare</a>
+      <nav id="navigation" aria-label="Main navigation">
+          <a href="index.html#home">Overview</a>
           <a href="index.html#product">Product</a>
+          <a href="index.html#services">Services</a>
           <a href="index.html#pricing">Pricing</a>
           <a href="index.html#faq">FAQ</a>
-          <a href="index.html#contact">Contact</a>
-          <a href="blog.html">Blog</a>
-        </div>
+          <a href="blog.html" aria-current="page">Blog</a>
+      </nav>
+      <div class="tools"><button type="button" class="motion-toggle" aria-label="Pause animations" title="Pause animations" hidden>
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="currentColor"><path class="pause-symbol" d="M6.5 5.5a1 1 0 0 1 1-1H9a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1z M14 5.5a1 1 0 0 1 1-1h1.5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1z"/><path class="play-symbol" d="M6.5 5.5a1 1 0 0 1 1.5-.87l11 6.5a1 1 0 0 1 0 1.74L8 19.37a1 1 0 0 1-1.5-.87z"/></svg>
+      </button>
+        <a class="btn light" href="index.html#contact">Get in touch <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-
-      <!-- Social profiles (squircle icons adapted from Uiverse.io by Itskrish01) -->
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="squircleClip" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0.5 C 0,0 0,0 0.5,0 S 1,0 1,0.5 1,1 0.5,1 0,1 0,0.5"></path>
-          </clipPath>
-        </defs>
-      </svg>
-      <div class="social-dock">
+      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" type="button"><span></span><span></span></button>
+    </div>
+    
+  </header>
+  <main id="main">
+    <section class="wrap archive">
+      <p class="label">Blog</p>
+      <h1>Inside EduDare<span>.</span></h1>
+      <p>Product guides, engineering notes and release updates.</p>
+      <div class="filters" aria-label="Filter posts by topic" role="group"><button type="button" aria-pressed="true">All posts</button><button type="button" aria-pressed="false">Guides</button><button type="button" aria-pressed="false">Engineering</button><button type="button" aria-pressed="false">Releases</button><button type="button" aria-pressed="false">Company</button></div>
+      <div class="posts">
+        <article data-topic="Engineering">
+          <a href="blog/blog-state-that-survives.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><g transform="translate(0 34)"><path d="M-63 0v18c0 26 126 26 126 0V0" stroke="#aaaab2" fill="#121214"/><ellipse rx="63" ry="19" fill="#202328" stroke="#aaaab2"/><circle cx="37" cy="23" r="2" fill="#ff4242"/></g><g transform="translate(0 7)"><path d="M-63 0v18c0 26 126 26 126 0V0" stroke="#aaaab2" fill="#121214"/><ellipse rx="63" ry="19" fill="#202328" stroke="#aaaab2"/><circle cx="37" cy="23" r="2" fill="#ff4242"/></g><g transform="translate(0 -20)"><path d="M-63 0v18c0 26 126 26 126 0V0" stroke="#aaaab2" fill="#121214"/><ellipse rx="63" ry="19" fill="#202328" stroke="#aaaab2"/><circle cx="37" cy="23" r="2" fill="#ff4242"/></g><g transform="translate(0 -47)"><path d="M-63 0v18c0 26 126 26 126 0V0" stroke="#ff4242" fill="#121214"/><ellipse rx="63" ry="19" fill="#560c0c" stroke="#ff4242"/><circle cx="37" cy="23" r="2" fill="#ff4242"/></g></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Reliability</b> <time datetime="2026-12-24">24 Dec 2026</time></div>
+              <h2>Where your queue goes when you close Chrome <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>How EduDare saves your queue, timing and progress between sessions.</p>
+            </div>
+          </a>
+        </article>
+        <article data-topic="Engineering">
+          <a href="blog/blog-edutrack-only-boundaries.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><path stroke="#ff454a" fill="#290c0f" d="M0 -67Q22 -47 56 -43V-4Q56 47 0 69Q-56 47 -56 -4V-43Q-22 -47 0 -67Z"/><path d="M-26 0-8 18 27-18" stroke="#ff4d4f" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Safety</b> <time datetime="2026-12-23">23 Dec 2026</time></div>
+              <h2>One site, one tab, one session <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>How the extension limits each run to the EduTrack tab you chose.</p>
+            </div>
+          </a>
+        </article>
+        <article data-topic="Releases">
+          <a href="blog/blog-v2-3-1-eta-and-contact-dock.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><circle r="63" stroke="#ff454a" fill="#130909"/><path transform="rotate(0)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(6)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(12)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(18)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(24)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(30)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(36)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(42)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(48)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(54)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(60)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(66)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(72)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(78)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(84)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(90)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(96)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(102)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(108)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(114)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(120)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(126)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(132)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(138)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(144)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(150)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(156)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(162)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(168)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(174)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(180)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(186)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(192)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(198)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(204)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(210)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(216)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(222)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(228)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(234)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(240)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(246)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(252)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(258)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(264)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(270)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(276)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(282)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(288)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(294)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(300)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(306)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(312)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(318)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(324)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(330)" stroke="#fff" d="M0 -56v8"/><path transform="rotate(336)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(342)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(348)" stroke="#b42e32" d="M0 -56v3"/><path transform="rotate(354)" stroke="#b42e32" d="M0 -56v3"/><path d="M0-34V0L24 15" stroke="white" stroke-linecap="round" stroke-width="4"/></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Release</b> <time datetime="2026-12-22">22 Dec 2026</time></div>
+              <h2>What’s new in EduDare v2.3.1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>A live time estimate, a contact dock and a cleaner extension popup.</p>
+            </div>
+          </a>
+        </article>
+        <article data-topic="Engineering">
+          <a href="blog/blog-verify-before-counting.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><circle r="66" stroke="#ad2525" stroke-dasharray="2 6"/><circle r="53" stroke="#c5c5ca"/><path d="M-26 0-8 18 27-18" stroke="#ff4d4f" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Verification</b> <time datetime="2026-12-21">21 Dec 2026</time></div>
+              <h2>How EduDare verifies each task <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>What has to happen on the page before the completed count goes up.</p>
+            </div>
+          </a>
+        </article>
+        <article data-topic="Guides">
+          <a href="blog/blog-task-queue-controls.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><path d="M-85 0 L-9 -38 Q0 -42 9 -38 L85 0 Q93 5 85 10 L9 48 Q0 52 -9 48 L-85 10 Q-93 5 -85 0Z" fill="#0c0c0e" stroke="#89898e" transform="translate(0 39)"/><path d="M-85 0 L-9 -38 Q0 -42 9 -38 L85 0 Q93 5 85 10 L9 48 Q0 52 -9 48 L-85 10 Q-93 5 -85 0Z" fill="#0c0c0e" stroke="#89898e" transform="translate(0 19)"/><path d="M-85 0 L-9 -38 Q0 -42 9 -38 L85 0 Q93 5 85 10 L9 48 Q0 52 -9 48 L-85 10 Q-93 5 -85 0Z" fill="#0c0c0e" stroke="#89898e" transform="translate(0 -1)"/><path d="M-85 0 L-9 -38 Q0 -42 9 -38 L85 0 Q93 5 85 10 L9 48 Q0 52 -9 48 L-85 10 Q-93 5 -85 0Z" fill="#0c0c0e" stroke="#ff383f" transform="translate(0 -21)"/><path d="M-85 0 L-9 -38 Q0 -42 9 -38 L85 0 Q93 5 85 10 L9 48 Q0 52 -9 48 L-85 10 Q-93 5 -85 0Z" fill="#4b0a0c" stroke="#ff383f" transform="translate(0 -41)"/><path d="M-37-39-8-24M-17-49 12-34M3-59 32-44" stroke="white" stroke-width="3"/></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Basics</b> <time datetime="2026-12-20">20 Dec 2026</time></div>
+              <h2>Your first EduDare queue <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>Set a target, adjust the delay and get familiar with the four run controls.</p>
+            </div>
+          </a>
+        </article>
+        <article data-topic="Company">
+          <a href="blog/blog-why-edudare.html">
+            <div class="art" aria-hidden="true"><svg viewBox="-180 -110 360 220" fill="none" stroke-width="1.7" stroke-linejoin="round"><g transform="translate(-68 -59) scale(3.8)" color="#ff3438"><path fill="currentColor" d="M10 2h26l-4.5 7h-26zM6.8 12h20.4l-4.5 7H2.3zM4.5 22H31l-4.5 7H0z"/></g></svg></div>
+            <div class="card-content">
+              <div class="meta"><b>Origin</b> <time datetime="2026-12-19">19 Dec 2026</time></div>
+              <h2>Why we built EduDare <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+              <p>The repetitive browser routine behind our first Chrome extension.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="index.html#home" aria-label="EduDare home"><svg class="mark" aria-hidden="true" viewBox="0 0 36 31"><path fill="currentColor" d="M10 2h26l-4.5 7h-26zM6.8 12h20.4l-4.5 7H2.3zM4.5 22H31l-4.5 7H0z"/></svg>EduDare</a>
+        <nav aria-label="Footer"><a href="index.html#about">About</a>
+          <a href="index.html#product">Product</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="blog.html">Blog</a></nav>
+        <div class="socials">
         <a class="s-github" href="https://github.com/KRYZO-MINE" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
           </svg>
         </a>
         <a class="s-linkedin" href="https://www.linkedin.com/in/sahil-jangra-8902783b1/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
           </svg>
         </a>
         <a class="s-site" href="https://www.kryzo.space/" target="_blank" rel="noopener noreferrer" title="kryzo.space" aria-label="Website">
-          <img src="https://www.kryzo.space/favicon-48.png" width="30" height="30" loading="lazy" alt="kryzo.space" />
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
         </a>
         <a class="s-discord" href="https://discord.com/users/1333159208178155544" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0189 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1568 2.4189Z"></path>
           </svg>
         </a>
       </div>
-
-      <p class="foot-disclaimer">
-        &copy; <span id="yr">2026</span> EduDare. Browser automation and productivity software for the Tally
-        ecosystem. Prices shown are initial proposed prices and may be updated. EduDare does not guarantee points,
-        leaderboard positions or any specific outcome. EduDare is an independent software brand. Tally and TallyPrime
-        are trademarks of their respective owners. Chrome is a trademark of Google LLC.
-      </p>
+      </div>
+      <div class="fineprint">
+        <small>© <span id="year">2026</span> EduDare</small>
+        <small>EduDare is an independent software brand. Tally and TallyPrime are trademarks of their respective owners. Chrome is a trademark of Google LLC.</small>
+      </div>
     </div>
   </footer>
-
-  <script>
-    document.getElementById("yr").textContent = new Date().getFullYear();
-
-    /* ---------- mobile navigation ---------- */
-    (function () {
-      const toggle = document.getElementById("navToggle");
-      const links = document.getElementById("navLinks");
-      if (!toggle || !links) return;
-      function close() {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-      toggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const open = links.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      links.addEventListener("click", function (e) {
-        if (e.target.closest("a")) close();
-      });
-      document.addEventListener("click", function (e) {
-        if (!links.contains(e.target) && !toggle.contains(e.target)) close();
-      });
-    })();
-
-    /* ---------- inspect / view-source deterrents ---------- */
-    // Best effort only: this stops casual shortcuts, not a determined user.
-    // DevTools can still be opened from the browser menu, and a user can
-    // disable JavaScript or read the file directly.
-    (function () {
-      const DEVTOOLS_KEYS = ["I", "J", "C", "K"];
-      document.addEventListener("keydown", function (e) {
-        const key = (e.key || "").toUpperCase();
-        const isDevTools = e.keyCode === 123 ||
-          (e.ctrlKey && e.shiftKey && DEVTOOLS_KEYS.indexOf(key) !== -1) ||
-          (e.metaKey && e.altKey && DEVTOOLS_KEYS.indexOf(key) !== -1);
-        const isViewSource = (e.ctrlKey || e.metaKey) && !e.shiftKey && key === "U";
-        if (isDevTools || isViewSource) {
-          e.preventDefault();
-          e.stopPropagation();
-          return false;
-        }
-      }, true);
-      document.addEventListener("contextmenu", function (e) { e.preventDefault(); return false; }, true);
-    })();
-  </script>
 </body>
 </html>
