@@ -10,7 +10,7 @@
   <meta name="keywords" content="EduDare blog, browser automation blog, chrome extension automation, browser workflow automation, task queue automation, productivity dashboard, tally productivity tools, tally professionals, repetitive browser tasks, browser automation India, Delhi NCR, EduDare extension" />
   <meta name="author" content="EduDare" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#15161c" />
   <link rel="canonical" href="https://edudare.kryzo.space/blog.html" />
 
   <!-- Open Graph -->
@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
-  <link rel="stylesheet" href="assets/blog.css" />
+  <link rel="stylesheet" href="assets/theme.css" />
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -79,7 +79,7 @@
         <img src="assets/logo.png" width="34" height="34" loading="lazy" alt="EduDare logo" />
         <span>EduDare</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
         <a href="index.html#about">About</a>
         <a href="index.html#services">Services</a>
         <a href="index.html#product">Product</a>
@@ -88,6 +88,9 @@
         <a class="active" href="blog.html">Blog</a>
       </div>
       <a class="btn btn-primary btn-sm" href="index.html#contact">Get Started</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -375,6 +378,28 @@
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
+
+    /* ---------- mobile navigation ---------- */
+    (function () {
+      const toggle = document.getElementById("navToggle");
+      const links = document.getElementById("navLinks");
+      if (!toggle || !links) return;
+      function close() {
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const open = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      links.addEventListener("click", function (e) {
+        if (e.target.closest("a")) close();
+      });
+      document.addEventListener("click", function (e) {
+        if (!links.contains(e.target) && !toggle.contains(e.target)) close();
+      });
+    })();
 
     /* ---------- inspect / view-source deterrents ---------- */
     // Best effort only: this stops casual shortcuts, not a determined user.

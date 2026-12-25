@@ -14,10 +14,11 @@ The site presents EduDare's flagship product — a custom Chrome extension that 
 | Token | Value | Usage |
 | --- | --- | --- |
 | Primary | `#FF1717` | Accents, buttons, highlights |
-| Background | `#080808` | Page background |
+| Background | `#15161C` | Page background |
+| Surface | `#1C1E26` / `#22242E` | Cards and raised panels |
 | Text | `#FFFFFF` / muted greys | Headings and body copy |
 
-Design language: black base with ambient red glows and a glassmorphism (frosted glass) surface treatment.
+Design language: a dark neumorphic (soft UI) system layered with tasteful 3D — dual soft shadows for convex/concave surfaces, subtle gradients, an ambient drifting red glow, and perspective-based hover lifts. All tokens live in `assets/theme.css`.
 
 ---
 
@@ -37,8 +38,9 @@ Design language: black base with ambient red glows and a glassmorphism (frosted 
 
 ## Technology
 
-- **Single-page static site** — one `index.html` with inline CSS and a small amount of vanilla JavaScript. No build step, no framework, no external dependency.
-- **Responsive** — mobile-first breakpoints for navigation, grids and typography.
+- **Static multi-page site** — `index.html`, a `blog.html` hub and six posts under `blog/`, all sharing one stylesheet (`assets/theme.css`) and small amounts of vanilla JavaScript. No build step, no framework, no external dependency.
+- **Design system** — a single `:root` token set (palette, neumorphic elevation, radii, motion) drives every page, so the look stays consistent across the landing page, blog hub and articles.
+- **Responsive** — mobile-first breakpoints for navigation (collapsible menu), grids and typography.
 - **Accessible** — semantic landmarks, labelled form fields, `aria-live` status messaging and visible focus states.
 - **Lightweight JS** — `IntersectionObserver` scroll reveals, smooth in-page navigation with `history.replaceState`, and config-driven contact links.
 
@@ -57,11 +59,20 @@ Design language: black base with ambient red glows and a glassmorphism (frosted 
 
 ```
 EduDare - Portfolio/
-├── index.html          # Entire site: markup, styles and script
+├── index.html          # Landing page
+├── blog.html           # Blog hub (lists all posts)
+├── blog/               # Six blog post pages
+│   ├── blog-state-that-survives.html
+│   ├── blog-edutrack-only-boundaries.html
+│   ├── blog-v2-3-1-eta-and-contact-dock.html
+│   ├── blog-verify-before-counting.html
+│   ├── blog-task-queue-controls.html
+│   └── blog-why-edudare.html
 ├── robots.txt          # Crawler directives + sitemap reference
-├── sitemap.xml         # Single-page sitemap
+├── sitemap.xml         # Sitemap (landing page + blog)
 ├── README.md           # This file
 ├── assets/
+│   ├── theme.css           # Shared design system (tokens + components)
 │   ├── og-image.jpg        # Social share image (1280×720)
 │   ├── logo.png            # Hero logo (256×256)
 │   ├── favicon-32.png      # Browser favicon (32×32)
